@@ -2,6 +2,12 @@
 
 React Native (Expo) leaderboard app with user profiles and score submission. **Expo Router** (file-based routing), **feature-based architecture**, **TypeScript**, **axios**, **React Query**, and **Zustand**.
 
+## Demo
+
+<div align="center">
+   <img src="https://github.com/user-attachments/assets/ef45833f-7fc6-4a29-9574-e596af8c22e7" alt="Leaderboard App Demo" width="300" />
+</div>
+
 ## Setup
 
 ### Prerequisites
@@ -130,16 +136,3 @@ src/
 - `npm run format:check` — Check formatting without writing
 
 **Git hooks (Husky)** — On every commit, `pre-commit` runs `lint-staged`: ESLint (with fix) and Prettier run on staged `.ts`/`.tsx`/`.js`/`.jsx`/`.json`/`.md` files. Commit is blocked if ESLint reports errors. Run `npm install` once so the `prepare` script sets up Husky.
-
-## 📱 Demo
-
-<div align="center">
-   <img src="https://github.com/user-attachments/assets/ef45833f-7fc6-4a29-9574-e596af8c22e7" alt="Task Manager App Demo" width="300" />
-</div>
-
-
-
-
-
-
-
