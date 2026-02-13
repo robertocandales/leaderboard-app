@@ -6,14 +6,25 @@ import { useLeaderboardQuery } from './leaderboard.hooks';
 import { LeaderboardRow } from './components/LeaderboardRow';
 import { EmptyView, ErrorView, Fab, LoadingView } from '@/shared/components';
 import { useTheme } from '@/shared/theme';
+import FilterEntries from './components/FilterEntries';
 
 const LIST_BOTTOM_PADDING = 100;
 
 export function LeaderboardView() {
   const router = useRouter();
   const { colors, spacing, typography } = useTheme();
-  const { entries, isLoading, isError, error, isEmpty, highlightedRank, refresh, clearHighlight } =
-    useLeaderboardQuery();
+  const {
+    entries,
+    isLoading,
+    isError,
+    error,
+    isEmpty,
+    highlightedRank,
+    refresh,
+    clearHighlight,
+    name,
+    setName,
+  } = useLeaderboardQuery();
 
   const openProfile = useCallback(
     (userId: string) => {
@@ -39,21 +50,31 @@ export function LeaderboardView() {
 
   useFocusEffect(useCallback(() => () => clearHighlight(), [clearHighlight]));
 
-  const listHeader = useCallback(
-    () => (
-      <View
-        style={[
-          styles.listHeader,
-          { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
-        ]}
-      >
+  const ListHeader = () => {
+    return (
+      <View>
         <Text style={[typography.caption, { color: colors.textMuted }]}>
           Top 50 · Pull to refresh
         </Text>
       </View>
-    ),
-    [colors.textMuted, spacing.lg, spacing.md, spacing.sm, typography.caption]
-  );
+    );
+  };
+
+  //   const listHeader = useCallback(
+  //     () => (
+  //       <View
+  //         style={[
+  //           styles.listHeader,
+  //           { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
+  //         ]}
+  //       >
+  //         <Text style={[typography.caption, { color: colors.textMuted }]}>
+  //           Top 50 · Pull to refresh
+  //         </Text>
+  //       </View>
+  //     ),
+  //     [colors.textMuted, spacing.lg, spacing.md, spacing.sm, typography.caption]
+  //   );
 
   if (isLoading && entries.length === 0) {
     return <LoadingView message="Loading leaderboard…" />;
@@ -83,7 +104,12 @@ export function LeaderboardView() {
             data={entries}
             renderItem={renderItem}
             keyExtractor={keyExtractor}
-            ListHeaderComponent={listHeader}
+            ListHeaderComponent={
+              <>
+                <ListHeader />
+                <FilterEntries name={name} setName={setName} />
+              </>
+            }
             contentContainerStyle={[
               styles.listContent,
               { paddingBottom: LIST_BOTTOM_PADDING, paddingTop: spacing.xs },
