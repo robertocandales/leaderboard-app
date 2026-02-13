@@ -50,31 +50,21 @@ export function LeaderboardView() {
 
   useFocusEffect(useCallback(() => () => clearHighlight(), [clearHighlight]));
 
-  const ListHeader = () => {
-    return (
-      <View>
+  const listHeader = useCallback(
+    () => (
+      <View
+        style={[
+          styles.listHeader,
+          { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
+        ]}
+      >
         <Text style={[typography.caption, { color: colors.textMuted }]}>
           Top 50 · Pull to refresh
         </Text>
       </View>
-    );
-  };
-
-  //   const listHeader = useCallback(
-  //     () => (
-  //       <View
-  //         style={[
-  //           styles.listHeader,
-  //           { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
-  //         ]}
-  //       >
-  //         <Text style={[typography.caption, { color: colors.textMuted }]}>
-  //           Top 50 · Pull to refresh
-  //         </Text>
-  //       </View>
-  //     ),
-  //     [colors.textMuted, spacing.lg, spacing.md, spacing.sm, typography.caption]
-  //   );
+    ),
+    [colors.textMuted, spacing.lg, spacing.md, spacing.sm, typography.caption]
+  );
 
   if (isLoading && entries.length === 0) {
     return <LoadingView message="Loading leaderboard…" />;
@@ -106,7 +96,7 @@ export function LeaderboardView() {
             keyExtractor={keyExtractor}
             ListHeaderComponent={
               <>
-                <ListHeader />
+                {listHeader()}
                 <FilterEntries name={name} setName={setName} />
               </>
             }
